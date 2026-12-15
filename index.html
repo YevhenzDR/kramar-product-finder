@@ -179,9 +179,9 @@ function render(){renderSearch();renderCams();$('#demo').innerHTML=items.some(i=
 
 // writes
 const API='/api/data';let PIN='';try{PIN=localStorage.getItem('kpf_pin')||''}catch(e){}
-const api=async(method,body)=>{const r=await fetch(API,{method,headers:{'content-type':'application/json','x-pin':PIN},body:body?JSON.stringify(body):undefined});if(r.status==401){askPin();throw {code:'pin'}}if(!r.ok)throw {code:'http'};return r.json()};
+const api=async(method,body)=>{const r=await fetch(API,{method,headers:{'content-type':'application/json','x-pin':PIN},body:body?JSON.stringify(body):undefined});if(r.status==401){askPin();throw {code:'pin'}}if(r.status==500)throw {code:'setup'};if(!r.ok)throw {code:'http'};return r.json()};
 const apply=(col,id,data)=>{const arr=col=='cams'?cams:items;const i=arr.findIndex(x=>x.id==id);if(data){const o={id,...data};if(i<0)arr.push(o);else arr[i]=o}else if(i>=0)arr.splice(i,1);if(col=='cams')cams.sort((x,y)=>(x.num||0)-(y.num||0));saveCache();render()};
-const write=async(path,data)=>{const[col,id]=path.split('/');try{await api('POST',{op:'set',col,id,data});apply(col,id,data);return true}catch(e){if(e.code!='pin')toast('Немає зв\'язку — не збережено');return false}};
+const write=async(path,data)=>{const[col,id]=path.split('/');try{await api('POST',{op:'set',col,id,data});apply(col,id,data);return true}catch(e){if(e.code!='pin')toast(e.code=='setup'?'Сховище ще не підключене у Vercel':'Немає зв\'язку — не збережено');return false}};
 const del=async path=>{const[col,id]=path.split('/');try{await api('POST',{op:'del',col,id});apply(col,id,null)}catch(e){if(e.code!='pin')toast('Немає зв\'язку — не видалено')}};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function openDlg(h){$('#dlgc').innerHTML=h;$('#dlg').classList.add('on');const f=$('#dlgc input');f&&f.focus()}
@@ -247,7 +247,7 @@ $('#impgo').onclick=async()=>{
 const st=t=>$('#st').textContent=t;
 function askPin(){const o=$('#pin');o.hidden=false;$('#pinin').value='';setTimeout(()=>$('#pinin').focus(),50)}
 $('#pinf').onsubmit=async ev=>{ev.preventDefault();PIN=$('#pinin').value.trim();try{localStorage.setItem('kpf_pin',PIN)}catch(_){}$('#pin').hidden=true;load()};
-async function load(){try{const d=await api('GET');cams=(d.cams||[]).sort((x,y)=>(x.num||0)-(y.num||0));items=d.items||[];saveCache();st('');render()}catch(er){if(er.code!='pin')st('Немає зв\'язку — показано збережене на телефоні')}}
+async function load(){try{const d=await api('GET');cams=(d.cams||[]).sort((x,y)=>(x.num||0)-(y.num||0));items=d.items||[];saveCache();st('');render()}catch(er){if(er.code=='setup')st('Сховище ще не підключене у Vercel (Storage → Upstash)');else if(er.code!='pin')st('Немає зв\'язку — показано збережене на телефоні')}}
 render();if(items.length)st('Збережене на телефоні · оновлюю…');
 load();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PIN)load()});
