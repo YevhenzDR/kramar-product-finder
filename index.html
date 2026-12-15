@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kramar">
+<meta name="theme-color" content="#18191f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
+<title>Kramar Product Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&family=Space+Grotesk:wght@700&family=Onest:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101014;--nav:#18191f;--pan:#15161b;--ink:#ededed;--mut:#b8b8b8;--dim:#6a6b75;--line:#2e2f38;--cy:#00ecfc;--or:#e0784d;--ye:#fff185;--pk:#fa7a89}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Source Code Pro",ui-monospace,Menlo,monospace;overflow-x:clip}
+.top{background:var(--nav);border-bottom:1px solid var(--line)}
+.top{padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.wm{font:700 24px/1 "Space Grotesk","Onest",system-ui,sans-serif;letter-spacing:-.01em;color:#fff;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:50%;display:block}
+.top small{font-weight:600;font-size:13px;color:var(--mut)}
+.hero{text-align:center;padding:26px 16px 6px}
+h1{font:700 clamp(30px,8vw,48px)/1.05 "Space Grotesk","Onest",system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:#fff}
+.tag{font-weight:600;font-size:16px;color:#fff;margin:10px 0 2px}
+#st{font-size:13px;color:var(--dim);min-height:20px}
+#st b{color:var(--ye)}
+.wrap{max-width:900px;margin:0 auto}
+h2{font:700 20px/1.2 "Space Grotesk","Onest",system-ui,sans-serif;margin:24px 0 10px;color:#fff}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 16px 4px}
+nav button{background:none;border:1px solid var(--line);color:var(--mut);font:600 13px "Source Code Pro",monospace;padding:10px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--cy);border-color:var(--cy);color:var(--bg)}
+.rule{height:1px;background:var(--line);margin-top:14px;position:relative}
+.rule::before,.rule::after{content:"";position:absolute;top:0;height:1px;width:60px}
+.rule::before{left:18%;background:linear-gradient(90deg,transparent,var(--or))}.rule::after{right:18%;background:linear-gradient(270deg,transparent,var(--cy))}
+main{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+#pin{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;place-items:center;padding:24px}#pin[hidden]{display:none}#pin form{width:min(340px,100%);text-align:center}#pin img{width:72px;height:72px;border-radius:50%}#pinin{text-align:center;font-size:28px;letter-spacing:.3em;margin:18px 0 12px}
+.q{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+input,select,textarea{font:16px "Source Code Pro",monospace;color:var(--ink);background:var(--nav);border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%;min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+#q{font-size:18px;min-height:56px;border-color:var(--cy)}
+button.b{font:600 13px "Source Code Pro",monospace;min-height:44px;padding:8px 14px;border-radius:0;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+button.b:hover{color:var(--ink);border-color:var(--mut)}
+button.p{background:var(--cy);border-color:var(--cy);color:var(--bg)}
+button.p:hover{color:var(--bg)}
+button.s{min-height:38px;padding:6px 12px;font-size:12px}
+.card{background:var(--pan);padding:16px;margin:12px 0;border:1px solid var(--line);position:relative}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:12px;height:12px;border-left:2px solid var(--or);border-top:2px solid var(--or)}
+.nm{font:700 20px/1.2 "Space Grotesk","Onest",system-ui,sans-serif;color:#fff}
+.sub{color:var(--mut);font-size:13px}
+.addr{font-weight:700;font-size:22px;margin:10px 0 2px;color:var(--cy)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.old{color:var(--pk)}
+.map{display:grid;gap:14px}
+.col{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg)}
+.col h4{margin:0;text-align:center;font-size:12px;color:var(--mut);font-weight:400;padding:6px 2px;border-bottom:1px solid var(--line)}
+.col h4 b{font-size:16px;color:var(--or);font-weight:700}
+.sec{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.rk{background:transparent;border:0;border-top:1px dashed var(--line);border-radius:0;min-height:40px;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;font:600 13px "Source Code Pro",monospace;cursor:pointer;color:var(--ink);text-align:start}
+.sec .rk:first-child{border-top:0}
+.rk small{font-weight:400;color:var(--dim);font-size:11px}
+.rk.hit{background:var(--cy);color:var(--bg)}.rk.hit small{color:var(--bg)}
+.rk.sel{outline:2px solid var(--or);outline-offset:-2px}
+.door{margin-top:8px;text-align:center;border:1px solid var(--or);color:var(--or);font-size:12px;padding:4px}
+.far{text-align:center;color:var(--dim);font-size:12px;margin:14px 0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none}
+.tabs button[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:var(--bg)}
+.note{font-size:13px;color:var(--mut)}
+.empty{text-align:center;padding:30px 10px;color:var(--mut);border:1px dashed var(--line)}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#dlg.on{display:flex}
+#dlg .card{width:min(640px,100%);max-height:92vh;overflow:auto;margin:0;background:var(--nav)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--nav);border:1px solid var(--cy);color:var(--ink);padding:10px 16px;display:none;z-index:10;font-size:13px}
+.chip{display:inline-block;font-size:11px;padding:1px 8px;border:1px solid var(--line);color:var(--ye)}
+@media(min-width:1000px){.wrap{max-width:1200px}.card.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:32px;align-content:start}.card.wide>*:not(.mapbox){grid-column:1}.card.wide .mapbox{grid-column:2;grid-row:1/span 12}.card.wide .far{margin-top:0}.card.wide .addr{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="wrap"><div class="wm"><img class="logo" alt="" src="/icon-192.png">kramar</div><small>Product Finder</small></div></div>
+<div class="hero wrap"><h1>Пошук товару</h1><p class="tag">Назва, вага, бренд → камера й місце.</p><div id="st">Завантаження…</div></div>
+<nav role="tablist">
+<button role="tab" id="t-s" aria-selected="true">Пошук</button>
+<button role="tab" id="t-c" aria-selected="false">Камери</button>
+<button role="tab" id="t-i" aria-selected="false">Імпорт</button>
+</nav>
+<div class="rule wrap"></div>
+</header>
+<main class="wrap">
+<section id="v-s">
+<div class="q"><input id="q" type="search" placeholder="Напр. куряче філе 500 г" autocomplete="off" aria-label="Назва товару"></div>
+<div id="res"></div>
+</section>
+<section id="v-c" hidden>
+<div class="tabs" id="ctabs"></div>
+<div id="cview"></div>
+</section>
+<section id="v-i" hidden>
+<h2>Вставити список</h2>
+<p class="note">Скопіюйте рядки з Google Таблиці або Excel (стовпці через Tab або ;) у такому порядку:<br><b>камера · місце (A1) · товар · фасування · ящик · бренд · пошукові слова · джерело</b><br>Місце — літера стелажа й номер: A1 низ біля дальньої стіни, A2 над ним, A3 низ ближче до входу… Можна просто «A», якщо номер невідомий.</p>
+<textarea id="imp" rows="8" placeholder="1;A1;Філе куряче;500 г;10 кг;Наша Ряба;курка грудка;перевірено"></textarea>
+<div class="row" style="margin-top:10px"><button class="b p" id="impgo">Додати рядки</button></div>
+<h2>Вивантажити</h2>
+<p class="note">Копіює всі записи у тому ж форматі, щоб вставити в таблицю.</p>
+<button class="b" id="exp">Скопіювати все</button>
+<div id="demo"></div>
+</section>
+</main>
+<div id="dlg"><div class="card" id="dlgc"></div></div>
+<div id="toast"></div>
+<div id="pin" hidden><form id="pinf"><img alt="" src="/icon-192.png"><h2>Kramar Product Finder</h2><p class="note">Введіть PIN. Телефон його запамʼятає.</p><input id="pinin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN"><button class="b p" style="width:100%">Увійти</button></form></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cams=[],items=[],canWrite=true,curCam=null,selRack=null,openId=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);const n=Math.round((new Date().setHours(0,0,0,0)-new Date(y,m-1,d))/864e5);return n<=0?'сьогодні':n==1?'вчора':n+' дн. тому'};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)};
+try{const c=JSON.parse(localStorage.getItem('kpf_cache')||'null');if(c){cams=c.cams||[];items=c.items||[]}}catch(e){}
+const saveCache=()=>{try{localStorage.setItem('kpf_cache',JSON.stringify({cams,items}))}catch(e){}};
+
+// search
+const norm=s=>String(s||'').toLowerCase().replace(/['’ʼ`´"«»]/g,'').replace(/[іїиы]/g,'и').replace(/[єеэё]/g,'е').replace(/ґ/g,'г').replace(/(\d)([^\d\s.,])/g,'$1 $2').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(w=>/^(грам|гр$)/.test(w)?'г':/^(килограм|кило$)/.test(w)?'кг':w).join(' ');
+const STOP=new Set('де лежить лежать знаходиться знайди знайти покажи мені будь ласка товар у в на з по а і й хей ок окей слухай скажи яка який яку там є мій наш розташування місце'.split(' ').map(w=>norm(w)));
+const groups=[['кур','куряч'],['грудк','грудин'],['індич','індик'],['кач','качин'],['печінк','печін'],['ягід','ягод'],['картопл','картоп']].map(g=>g.map(norm));
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+const expand=q=>{const e=new Set([q]);if(q.length>=3)for(const g of groups)if(g.some(s=>q.startsWith(s)||s.startsWith(q)))g.forEach(s=>e.add(s));return[...e]};
+const hay=it=>norm([it.name,it.pack,it.box,it.brand,it.words,it.note].join(' ')).split(' ');
+function score(it,qt){let sc=0;const ht=hay(it);for(const q of qt){let best=0;for(const e of expand(q))for(const t of ht){if(t==e)best=Math.max(best,3);else if(/^\d+$/.test(e))continue;else if(t.startsWith(e))best=Math.max(best,2);else if(e.length>=5&&lev(t.slice(0,e.length),e)<=1)best=Math.max(best,1)}if(!best)return 0;sc+=best}return sc}
+const camOf=id=>cams.find(c=>c.id==id);
+const camName=c=>c?(c.name||'Камера '+c.num):'Камера ?';
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const lvTxt=l=>{const n=+l;if(!n)return'';return'секція '+Math.ceil(n/2)+' від дальньої стіни, '+(n%2?'низ':'верх')};
+const code=it=>(it.rack||'?')+(it.level||'');
+const addr=it=>camName(camOf(it.cam))+' · '+code(it);
+const addr2=it=>it.rack?'стелаж '+it.rack+(it.level?', '+lvTxt(it.level):''):'';
+const racksOf=c=>{const r=String(c.rows||'').toUpperCase().replace(/[АВСЕ]/g,x=>({'А':'A','В':'B','С':'C','Е':'E'}[x])).match(/[A-Z]/g);return r&&r.length?[...new Set(r)]:['A']};
+const levelsOf=c=>Array.from({length:2*Math.max(1,Math.min(+c.secs||6,40))},(_,i)=>String(i+1));
+
+function mapHTML(c,hits,sel){
+ if(!c)return'';
+ const cnt={};items.filter(i=>i.cam==c.id).forEach(i=>{const k=i.rack+'|'+(i.level||'');cnt[k]=(cnt[k]||0)+1});
+ const lv=levelsOf(c),rs=racksOf(c);
+ return'<div class="mapbox"><div class="far">дальня стіна</div><div class="map" style="grid-template-columns:repeat('+rs.length+',minmax(0,1fr))">'+rs.map(r=>{const un=cnt[r+'|']||0;let h='<div class="col"><h4>стелаж <b>'+esc(r)+'</b>'+(un?' · '+un+' без місця':'')+'</h4>';for(let k=0;k<lv.length;k+=2){h+='<div class="sec">'+[lv[k+1],lv[k]].map(l=>{const key=r+'|'+l;return'<button class="rk'+(hits.includes(key)||hits.includes(r+'|')?' hit':'')+(sel==key?' sel':'')+'" data-rk="'+esc(key)+'" data-cam="'+esc(c.id)+'">'+esc(r+l)+' <small>'+(+l%2?'низ':'верх')+(cnt[key]?' · '+cnt[key]:'')+'</small></button>'}).join('')+'</div>'}return h+'</div>'}).join('')+'</div><div class="door">вхід у камеру</div></div>';
+}
+function itemCard(it,showMap){
+ const meta=[it.pack,it.box?'ящик '+it.box:'',it.brand].filter(Boolean).join(' · ');
+ const a=ago(it.checked),c=camOf(it.cam);
+ const stale=it.checked&&(new Date()-new Date(it.checked))>7*864e5;
+ return'<div class="card'+(showMap&&c?' wide':'')+'" data-id="'+esc(it.id)+'"><div class="nm">'+esc(it.name)+'</div>'+(meta?'<div class="sub">'+esc(meta)+'</div>':'')+'<div class="addr">'+esc(addr(it))+'</div><div class="sub">'+esc(addr2(it))+'</div><div class="row sub">'+(a?'<span class="'+(stale?'old':'')+'">перевірено '+esc(a)+'</span>':'')+(it.src?'<span class="chip">'+esc(it.src)+'</span>':'')+'</div>'+(it.note?'<div class="sub">'+esc(it.note)+'</div>':'')+'<div class="row" style="margin-top:8px"><button class="b s" data-tog="'+esc(it.id)+'">'+(showMap?'Сховати схему':'Показати на схемі')+'</button>'+(canWrite?'<button class="b s" data-ed="'+esc(it.id)+'">Змінити</button><button class="b s" data-ok="'+esc(it.id)+'">Тут, перевірено</button>':'')+'</div>'+(showMap&&c?mapHTML(c,[it.rack+'|'+(it.level||'')],''):'')+'</div>';
+}
+function renderSearch(){
+ const q=norm($('#q').value);const el=$('#res');
+ if(!q){el.innerHTML=items.length?'<p class="note">Записів: '+items.length+' у '+cams.length+' камерах. Почніть вводити назву, бренд або вагу.</p>':'<div class="empty">Ще немає записів. Відкрийте «Камери», задайте кількість стелажів і додавайте товари.</div>';return}
+ const qt=q.split(' ').filter(w=>!STOP.has(w));if(!qt.length){el.innerHTML='';return}
+ const r=items.map(it=>[score(it,qt),it]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name)).slice(0,40);
+ el.innerHTML=r.length?r.map(([,it],i)=>itemCard(it,openId?openId==it.id:i==0)).join(''):'<div class="empty">Нічого не знайдено. Спробуйте коротше слово, напр. «кур» або бренд.</div>';
+}
+function renderCams(){
+ if(curCam&&!camOf(curCam))curCam=null;if(!curCam&&cams[0])curCam=cams[0].id;
+ $('#ctabs').innerHTML=cams.map(c=>'<button class="b s" data-cam-tab="'+esc(c.id)+'" aria-pressed="'+(c.id==curCam)+'">'+esc(camName(c))+'</button>').join('')+(canWrite?'<button class="b s p" id="addcam">+ Камера</button>':'');
+ const c=camOf(curCam);const v=$('#cview');
+ if(!c){v.innerHTML='<div class="empty">Додайте першу камеру: які ряди стелажів (A — правий) і скільки в них секцій.</div>';return}
+ let h='<div class="row" style="justify-content:space-between;margin-top:8px"><h2 style="margin:8px 0">'+esc(camName(c))+'</h2>'+(canWrite?'<button class="b s" id="edcam">Налаштувати</button>':'')+'</div><p class="note">Натисніть A1, A2… щоб побачити товари там або додати новий.</p>'+mapHTML(c,[],selRack);
+ if(selRack){const [r,l]=selRack.split('|');const list=items.filter(i=>i.cam==c.id&&i.rack==r&&(i.level||'')==l);
+  h+='<h2>'+esc(r+l)+'</h2><p class="note">Стелаж '+esc(r)+', '+esc(lvTxt(l))+'</p>'+(list.length?list.map(it=>itemCard(it,false)).join(''):'<p class="note">Тут ще нічого не записано.</p>')+(canWrite?'<button class="b p" id="addhere">+ Товар на цей стелаж</button>':'');}
+ v.innerHTML=h;
+}
+function render(){renderSearch();renderCams();$('#demo').innerHTML=items.some(i=>i.demo)||cams.some(c=>c.demo)?'<h2>Приклад</h2><p class="note">Зараз тут демо-записи для перевірки.</p><button class="b" id="deldemo">Видалити демо-дані</button>':''}
+
+// writes
+const API='/api/data';let PIN='';try{PIN=localStorage.getItem('kpf_pin')||''}catch(e){}
+const api=async(method,body)=>{const r=await fetch(API,{method,headers:{'content-type':'application/json','x-pin':PIN},body:body?JSON.stringify(body):undefined});if(r.status==401){askPin();throw {code:'pin'}}if(!r.ok)throw {code:'http'};return r.json()};
+const apply=(col,id,data)=>{const arr=col=='cams'?cams:items;const i=arr.findIndex(x=>x.id==id);if(data){const o={id,...data};if(i<0)arr.push(o);else arr[i]=o}else if(i>=0)arr.splice(i,1);if(col=='cams')cams.sort((x,y)=>(x.num||0)-(y.num||0));saveCache();render()};
+const write=async(path,data)=>{const[col,id]=path.split('/');try{await api('POST',{op:'set',col,id,data});apply(col,id,data);return true}catch(e){if(e.code!='pin')toast('Немає зв\'язку — не збережено');return false}};
+const del=async path=>{const[col,id]=path.split('/');try{await api('POST',{op:'del',col,id});apply(col,id,null)}catch(e){if(e.code!='pin')toast('Немає зв\'язку — не видалено')}};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function openDlg(h){$('#dlgc').innerHTML=h;$('#dlg').classList.add('on');const f=$('#dlgc input');f&&f.focus()}
+const closeDlg=()=>$('#dlg').classList.remove('on');
+function itemForm(it){
+ const c=camOf(it.cam)||cams[0];
+ const opts=cams.map(x=>'<option value="'+esc(x.id)+'"'+(x.id==(c&&c.id)?' selected':'')+'>'+esc(camName(x))+'</option>').join('');
+ const rl=c?racksOf(c):[...'ABCDEF'],ll=c?levelsOf(c):['1','2'];
+ openDlg('<h2 style="margin-top:0">'+(it.id?'Змінити запис':'Новий товар')+'</h2><form id="fi"><div class="grid2">'+
+ '<label style="grid-column:1/-1">Товар<input name="name" required value="'+esc(it.name)+'" placeholder="Філе куряче"></label>'+
+ '<label>Фасування<input name="pack" value="'+esc(it.pack)+'" placeholder="500 г"></label><label>Ящик<input name="box" value="'+esc(it.box)+'" placeholder="10 кг"></label>'+
+ '<label>Бренд / емблема<input name="brand" value="'+esc(it.brand)+'"></label>'+
+ '<label>Камера<select name="cam">'+opts+'</select></label>'+
+ '<label>Стелаж<select name="rack">'+rl.map(r=>'<option'+(it.rack==r?' selected':'')+'>'+esc(r)+'</option>').join('')+'</select></label>'+
+ '<label>Місце<select name="level">'+ll.map(l=>'<option value="'+l+'"'+(it.level==l?' selected':'')+'>'+(it.rack||rl[0])+l+' — секц. '+Math.ceil(l/2)+', '+(l%2?'низ':'верх')+'</option>').join('')+'<option value=""'+(it.level===''?' selected':'')+'>не знаю</option></select></label>'+
+ '<label>Джерело<select name="src">'+['перевірено','зі слів водія','з BAS'].map(s=>'<option'+(it.src==s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+ '<label style="grid-column:1/-1">Пошукові слова<input name="words" value="'+esc(it.words)+'" placeholder="курка грудка курятина"></label>'+
+ '<label style="grid-column:1/-1">Примітка<input name="note" value="'+esc(it.note)+'"></label>'+
+ '</div><div class="row" style="margin-top:14px"><button class="b p">Зберегти</button><button type="button" class="b" data-close>Скасувати</button>'+(it.id?'<button type="button" class="b" id="delit" style="margin-inline-start:auto">Видалити</button>':'')+'</div></form>');
+ $('#fi').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));for(const k in f)f[k]=f[k].trim();const id=it.id||nid();const d={...f,checked:today()};if(it.demo)d.demo=true;closeDlg();if(await write('items/'+id,d))toast('Збережено')};
+ const di=$('#delit');if(di)di.onclick=async()=>{if(di.dataset.sure){closeDlg();await del('items/'+it.id);toast('Видалено')}else{di.dataset.sure=1;di.textContent='Точно видалити?'}};
+}
+function camForm(c){
+ openDlg('<h2 style="margin-top:0">'+(c.id?'Налаштувати камеру':'Нова камера')+'</h2><form id="fc"><div class="grid2">'+
+ '<label>Номер<input name="num" inputmode="numeric" required value="'+esc(c.num)+'"></label><label>Назва (необов\'язково)<input name="name" value="'+esc(c.name)+'" placeholder="Камера '+esc(c.num)+'"></label>'+
+ '<label>Стелажі зліва направо (від входу)<input name="rows" value="'+esc(c.rows||'B A')+'" placeholder="B A"></label><label>Секцій у стелажі<input name="secs" inputmode="numeric" value="'+esc(c.secs||6)+'"></label>'+
+ '</div><p class="note">Літера — це ряд стелажів (A — правий). Номери йдуть від дальньої стіни до входу: A1 низ, A2 над ним, A3 низ ближче до входу, A4 над ним…</p><div class="row"><button class="b p">Зберегти</button><button type="button" class="b" data-close>Скасувати</button>'+(c.id?'<button type="button" class="b" id="delcam" style="margin-inline-start:auto">Видалити камеру</button>':'')+'</div></form>');
+ $('#fc').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const id=c.id||nid();const d={num:+f.num||0,name:f.name.trim(),rows:f.rows.trim()||'A',secs:Math.max(1,Math.min(+f.secs||6,40))};if(c.demo)d.demo=true;closeDlg();curCam=id;if(await write('cams/'+id,d))toast('Збережено')};
+ const dc=$('#delcam');if(dc)dc.onclick=async()=>{if(items.some(i=>i.cam==c.id)){toast('Спершу перенесіть або видаліть товари з цієї камери');return}if(dc.dataset.sure){closeDlg();await del('cams/'+c.id)}else{dc.dataset.sure=1;dc.textContent='Точно видалити?'}};
+}
+
+// events
+const tabs={s:'#v-s',c:'#v-c',i:'#v-i'};
+for(const k in tabs)$('#t-'+k).onclick=()=>{for(const j in tabs){$(tabs[j]).hidden=j!=k;$('#t-'+j).setAttribute('aria-selected',j==k)}};
+$('#q').oninput=()=>{openId=null;renderSearch()};
+$('#dlg').onclick=e=>{if(e.target.id=='dlg'||e.target.closest('[data-close]'))closeDlg()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeDlg()});
+document.body.addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tog){openId=openId==t.dataset.tog?'__none':t.dataset.tog;renderSearch()}
+ else if(t.dataset.ed){itemForm(items.find(i=>i.id==t.dataset.ed))}
+ else if(t.dataset.ok){const it=items.find(i=>i.id==t.dataset.ok);if(it){const{id,...d}=it;d.checked=today();d.src='перевірено';if(await write('items/'+id,d))toast('Позначено як перевірене сьогодні')}}
+ else if(t.dataset.camTab){curCam=t.dataset.camTab;selRack=null;renderCams()}
+ else if(t.dataset.rk){if(t.closest('#v-s')){const c=t.dataset.cam;curCam=c;selRack=t.dataset.rk;$('#t-c').click();renderCams()}else{selRack=selRack==t.dataset.rk?null:t.dataset.rk;renderCams()}}
+ else if(t.id=='addcam'){camForm({num:cams.length?Math.max(...cams.map(c=>+c.num||0))+1:1,rows:'B A',secs:6})}
+ else if(t.id=='edcam'){camForm(camOf(curCam))}
+ else if(t.id=='addhere'){const[r,l]=selRack.split('|');itemForm({cam:curCam,rack:r,level:l,src:'перевірено'})}
+ else if(t.id=='deldemo'){for(const i of items.filter(i=>i.demo))await del('items/'+i.id);for(const c of cams.filter(c=>c.demo))await del('cams/'+c.id);toast('Демо-дані видалено')}
+});
+$('#exp').onclick=async()=>{const rows=items.map(it=>{const c=camOf(it.cam);return[c?c.num:'',code(it),it.name,it.pack,it.box,it.brand,it.words,it.src].map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')});const txt=['камера\tмісце\tтовар\tфасування\tящик\tбренд\tпошукові слова\tджерело',...rows].join('\n');try{await navigator.clipboard.writeText(txt);toast('Скопійовано '+rows.length+' рядків')}catch(e){$('#imp').value=txt;toast('Не вдалося скопіювати — текст у полі вище')}};
+$('#impgo').onclick=async()=>{
+ const lines=$('#imp').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);let n=0,skip=0;
+ for(const l of lines){const p=l.split(l.includes('\t')?'\t':';').map(s=>s.trim());const m=(p[1]||'').toUpperCase().replace(/А/g,'A').replace(/В/g,'B').replace(/С/g,'C').replace(/Е/g,'E').match(/^([A-Z])\s*(\d{0,2})$/);if(/камера/i.test(p[0])||!p[2]||!m){skip++;continue}
+  let c=cams.find(x=>String(x.num)==p[0].replace(/\D/g,''));
+  if(!c){const id=nid();c={id,num:+p[0].replace(/\D/g,'')||0,name:'',rows:'B A',secs:6};const{id:_,...cd}=c;if(!(await write('cams/'+id,cd)))break;cams.push(c)}
+  {const rs=racksOf(c),need=Math.ceil((+m[2]||0)/2);if(!rs.includes(m[1])||need>(+c.secs||6)){if(!rs.includes(m[1]))c.rows=m[1]+' '+rs.join(' ');c.secs=Math.max(+c.secs||6,need);const{id:ci,...cd}=c;await write('cams/'+ci,cd)}}
+  const d={cam:c.id,rack:m[1],level:m[2]||'',name:p[2],pack:p[3]||'',box:p[4]||'',brand:p[5]||'',words:p[6]||'',src:p[7]||'перевірено',note:'',checked:today()};
+  if(await write('items/'+nid(),d))n++;}
+ if(n){$('#imp').value=''}toast('Додано '+n+(skip?' · пропущено '+skip:''));
+};
+
+// data
+const st=t=>$('#st').textContent=t;
+function askPin(){const o=$('#pin');o.hidden=false;$('#pinin').value='';setTimeout(()=>$('#pinin').focus(),50)}
+$('#pinf').onsubmit=async ev=>{ev.preventDefault();PIN=$('#pinin').value.trim();try{localStorage.setItem('kpf_pin',PIN)}catch(_){}$('#pin').hidden=true;load()};
+async function load(){try{const d=await api('GET');cams=(d.cams||[]).sort((x,y)=>(x.num||0)-(y.num||0));items=d.items||[];saveCache();st('');render()}catch(er){if(er.code!='pin')st('Немає зв\'язку — показано збережене на телефоні')}}
+render();if(items.length)st('Збережене на телефоні · оновлюю…');
+if(!PIN)askPin();else load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PIN)load()});
+setInterval(()=>{if(!document.hidden&&PIN)load()},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
