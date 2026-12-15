@@ -1,5 +1,5 @@
 // Kramar Product Finder — data API. Stores камери and товари in Upstash Redis, behind a PIN.
-// Env vars (set in Vercel): APP_PIN, and the Upstash ones that the Vercel integration adds
+// Env vars (set in Vercel): optional APP_PIN, and the Upstash ones that the Vercel integration adds
 // (KV_REST_API_URL + KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN).
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -19,8 +19,9 @@ const parse = (a) => {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN || !PIN) return res.status(500).json({ error: 'not configured' });
-  if ((req.headers['x-pin'] || '') !== PIN) {
+  if (!URL_ || !TOKEN) return res.status(500).json({ error: 'not configured' });
+  // PIN is optional: without APP_PIN anyone with the link can use the app.
+  if (PIN && (req.headers['x-pin'] || '') !== PIN) {
     await new Promise((r) => setTimeout(r, 800));
     return res.status(401).json({ error: 'pin' });
   }

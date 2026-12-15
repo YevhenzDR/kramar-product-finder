@@ -249,7 +249,7 @@ function askPin(){const o=$('#pin');o.hidden=false;$('#pinin').value='';setTimeo
 $('#pinf').onsubmit=async ev=>{ev.preventDefault();PIN=$('#pinin').value.trim();try{localStorage.setItem('kpf_pin',PIN)}catch(_){}$('#pin').hidden=true;load()};
 async function load(){try{const d=await api('GET');cams=(d.cams||[]).sort((x,y)=>(x.num||0)-(y.num||0));items=d.items||[];saveCache();st('');render()}catch(er){if(er.code!='pin')st('Немає зв\'язку — показано збережене на телефоні')}}
 render();if(items.length)st('Збережене на телефоні · оновлюю…');
-if(!PIN)askPin();else load();
+load();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PIN)load()});
 setInterval(()=>{if(!document.hidden&&PIN)load()},60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
